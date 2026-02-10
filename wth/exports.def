@@ -1,0 +1,34 @@
+; exports.def – Module-definition file for the profapi.dll proxy.
+;
+; Every export that the real profapi.dll exposes is forwarded to the
+; genuine system DLL (C:\Windows\System32\profapi.dll) so that host
+; applications that actually call profapi APIs continue to work.
+;
+; The syntax is:
+;   ExportedName = TargetDll.TargetName
+;
+; Windows automatically loads the target DLL and resolves the forward.
+;
+; The list below covers the documented profapi.dll exports present on
+; Windows 10 / 11 (x64).  If a future Windows build adds more, they
+; should be appended here.
+
+LIBRARY profapi
+
+EXPORTS
+    ; ---- Profile management APIs ----------------------------------
+    CreateProfile                          = profapi_orig.CreateProfile
+    DeleteProfileA                         = profapi_orig.DeleteProfileA
+    DeleteProfileW                         = profapi_orig.DeleteProfileW
+    GetAllUsersProfileDirectoryA           = profapi_orig.GetAllUsersProfileDirectoryA
+    GetAllUsersProfileDirectoryW           = profapi_orig.GetAllUsersProfileDirectoryW
+    GetDefaultUserProfileDirectoryA        = profapi_orig.GetDefaultUserProfileDirectoryA
+    GetDefaultUserProfileDirectoryW        = profapi_orig.GetDefaultUserProfileDirectoryW
+    GetProfileType                         = profapi_orig.GetProfileType
+    GetProfilesDirectoryA                  = profapi_orig.GetProfilesDirectoryA
+    GetProfilesDirectoryW                  = profapi_orig.GetProfilesDirectoryW
+    GetUserProfileDirectoryA               = profapi_orig.GetUserProfileDirectoryA
+    GetUserProfileDirectoryW               = profapi_orig.GetUserProfileDirectoryW
+    LoadUserProfileA                       = profapi_orig.LoadUserProfileA
+    LoadUserProfileW                       = profapi_orig.LoadUserProfileW
+    UnloadUserProfile                      = profapi_orig.UnloadUserProfile
